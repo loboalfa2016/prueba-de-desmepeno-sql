@@ -1,0 +1,65 @@
+// ============================================================
+// ER Diagram - EcoMarket Riwi S.A.S.
+// Engine: PostgreSQL 16
+// Tool: dbdiagram.io / DBML
+// ============================================================
+
+Table eco_city {
+  city_id SMALLINT [pk, increment]
+  city_name VARCHAR(100) [not null, unique]
+}
+
+Table eco_client {
+  client_id SMALLINT [pk, increment]
+  client_name VARCHAR(100) [not null, unique]
+}
+
+Table eco_category {
+  category_id SMALLINT [pk, increment]
+  category_name VARCHAR(100) [not null, unique]
+}
+
+Table eco_distribution_center {
+  dc_id SMALLINT [pk, increment]
+  dc_name VARCHAR(100) [not null, unique]
+  city_id SMALLINT [not null]
+}
+
+Table eco_product {
+  product_id SMALLINT [pk, increment]
+  product_name VARCHAR(100) [not null, unique]
+  category_id SMALLINT [not null]
+  unit_price NUMERIC(10,2) [not null]
+}
+
+Table eco_order {
+  order_id VARCHAR(10) [pk]
+  client_id SMALLINT [not null]
+  city_id SMALLINT [not null]
+  order_date DATE [not null]
+}
+
+Table eco_order_detail {
+  order_detail_id INT [pk, increment]
+  order_id VARCHAR(10) [not null]
+  product_id SMALLINT [not null]
+  quantity INT [not null]
+  unit_price NUMERIC(10,2) [not null]
+}
+
+Table eco_inventory {
+  inventory_id INT [pk, increment]
+  product_id SMALLINT [not null]
+  dc_id SMALLINT [not null]
+  stock INT [not null]
+}
+
+// Relationships
+Ref: eco_distribution_center.city_id > eco_city.city_id
+Ref: eco_product.category_id > eco_category.category_id
+Ref: eco_order.client_id > eco_client.client_id
+Ref: eco_order.city_id > eco_city.city_id
+Ref: eco_order_detail.order_id > eco_order.order_id
+Ref: eco_order_detail.product_id > eco_product.product_id
+Ref: eco_inventory.product_id > eco_product.product_id
+Ref: eco_inventory.dc_id > eco_distribution_center.dc_id
